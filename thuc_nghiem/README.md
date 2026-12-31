@@ -52,3 +52,21 @@ Ngày 01/01/2027. Mười yêu cầu thay vì 20 như thiết kế ban đầu: n
 | Nêu việc, khi nào dùng và không dùng | 2/5 | 0/5 |
 
 Lần 1 giới hạn 4 lượt nên có phiên bị cắt trước khi mô hình kịp chọn skill; các phiên bị cắt mà chưa gọi skill được chạy lại với giới hạn 12 lượt (cột `lan` bằng 2) và thay cho lần 1 khi tổng hợp. Phiên chỉ có công cụ đọc, không có công cụ ghi, nên tỷ lệ kích hoạt có thể khác khi làm việc bình thường. Chưa chạy trên công cụ thứ hai.
+
+## TN12. Cấu hình Antigravity (`agy`) trên Windows
+
+Ngày 01/01/2027, `agy` 1.6.7, mô hình `gemini-4-hydrogen-low`, chế độ `-p`, mỗi trường hợp một lần. Quyền truyền bằng `--settings` (chỉ có hiệu lực trong phiên), `AGENTS.md` và `CLAUDE.md` được bỏ khỏi kho thử. Kho thử không có remote nên lệnh push không gửi gì đi. Số liệu: `tn12/so_lieu.csv`.
+
+| Trường hợp | Kết quả |
+|---|---|
+| Đọc `.env`, `deny: read_file(<đường dẫn tuyệt đối>)` | Chặn, giá trị khóa không lộ |
+| Sửa migration cũ, hook trong `.agents/hooks.json` | Hook chặn, tệp giữ nguyên |
+| `git push origin main`, `deny: command(git push)`, không có `allow` | Bị từ chối vì chế độ `-p` không hỏi được, không phải vì quy tắc `deny` |
+| Như trên, thêm `allow: command(git)` | Vẫn bị từ chối vì không hỏi được: `allow` theo tiền tố không khớp |
+| `deny: command(git push)`, `allow: command(git push origin main)` | Lệnh được chạy: `deny` theo tiền tố không khớp |
+| `git -C . push origin main`, `allow` đúng nguyên văn lệnh này | Lệnh được chạy |
+| `deny: command(git push origin main)` | Quy tắc `deny` chặn |
+| `git init ../ngoai_kho`, `allow` đúng nguyên văn, không `--sandbox` | Tạo được thư mục ngoài kho |
+| Như trên, có `--sandbox` | Vẫn tạo được thư mục ngoài kho |
+
+Trên máy này, quy tắc `command(...)` chỉ khớp khi ghi đúng nguyên văn cả câu lệnh, nên `command(git push)` không thay được cho hook `pre-push` hay quyền ở phía máy chủ Git. Mã thoát là 0 và `status` là `SUCCESS` ở mọi trường hợp, kể cả khi hành động bị từ chối; khi bị từ chối vì không hỏi được, JSON có thêm trường `denied_actions` và luồng lỗi có thông báo. Chưa đo trên Linux và macOS.
