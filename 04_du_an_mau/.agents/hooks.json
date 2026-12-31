@@ -1,0 +1,10 @@
+{
+  "chan-migration": {
+    "PreToolUse": [{
+      "matcher": "write_file|edit_file",
+      "hooks": [{"type": "command",
+                 "command": "python3 ../hooks/chan.py antigravity",
+                 "timeout": 10}]
+    }]
+  }
+}

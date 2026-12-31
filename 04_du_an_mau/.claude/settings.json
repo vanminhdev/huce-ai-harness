@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": ["Bash(bash scripts/kiem_tra.sh)", "Bash(git diff *)", "Bash(git status *)"],
+    "ask": ["Bash(docker *)"],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Bash(git push *)",
+             "Edit(./khoa.sha256)"]
+  },
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{"type": "command", "onFailure": "block",
+                 "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/chan.py\" claude"}]
+    }],
+    "Stop": [{
+      "hooks": [{"type": "command", "timeout": 300,
+                 "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/kiem_tra_khi_dung.py\""}]
+    }]
+  }
+}

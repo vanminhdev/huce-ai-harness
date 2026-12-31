@@ -102,3 +102,12 @@ data-local/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Kiểm thử giao diện và phiên của tác tử
+.phien/
+**/storage*.json
+auth.json
+*.pyc
+test-results/
+playwright-report/
+ket_qua/**/tho/

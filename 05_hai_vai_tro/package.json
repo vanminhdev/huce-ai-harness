@@ -1,0 +1,6 @@
+{
+  "name": "hai-vai-tro",
+  "private": true,
+  "scripts": { "start": "node may_chu.js", "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.63.0" }
+}

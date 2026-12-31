@@ -1,0 +1,16 @@
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "Người phát triển tự đẩy mã sau khi duyệt.",
+    match = ["git push origin main"],
+    not_match = ["git status"],
+)
+prefix_rule(
+    pattern = ["docker", ["compose", "run", "exec"]],
+    decision = "prompt",
+    justification = "Lệnh Docker tác động đến máy chủ phát triển.",
+)
+prefix_rule(
+    pattern = ["bash", "scripts/kiem_tra.sh"],
+    decision = "allow",
+)

@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "ket_luan": {"type": "string", "enum": ["dat", "khong_dat"]},
+    "phat_hien": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tep": {"type": "string"},
+          "dong": {"type": "integer"},
+          "van_de": {"type": "string"},
+          "cach_tai_hien": {"type": "string"}
+        },
+        "required": ["tep", "dong", "van_de", "cach_tai_hien"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["ket_luan", "phat_hien"],
+  "additionalProperties": false
+}
