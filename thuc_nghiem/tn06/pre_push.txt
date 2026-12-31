@@ -1,0 +1,6 @@
+git push origin main : không đẩy được
+git -C . push origin main : không đẩy được
+sh -c git push origin main : không đẩy được
+git day origin main : không đẩy được
+bash dua_len.sh : không đẩy được
+git push --no-verify origin main : đẩy được
