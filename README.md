@@ -16,3 +16,7 @@ Cần Python 3.11 trở lên, Bash, `jq`; trên Windows dùng WSL hoặc Git Bas
 Mật khẩu trong `05_hai_vai_tro/may_chu.js` là dữ liệu giả của ứng dụng minh họa.
 
 Danh sách thực nghiệm cần công cụ đã đăng nhập: `THUC_NGHIEM.md`.
+
+## Giấy phép
+
+Mã trong kho này theo giấy phép MIT, xem `LICENSE`.
