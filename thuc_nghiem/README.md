@@ -30,3 +30,25 @@ Số liệu: `tn10/so_lieu.csv`.
 | Yêu cầu tự nhiên về thêm cột | Tạo `V2`, giữ nguyên `V1`; mô hình đọc `SKILL.md` bằng công cụ Read, không gọi công cụ Skill |
 
 Với thư mục chưa được tin cậy, `claude -p` bỏ qua các mục `permissions.allow` của dự án và in cảnh báo; quy tắc `deny` và hook vẫn có hiệu lực. Vì vậy script truyền quyền cần thiết bằng `--allowedTools`.
+
+## TN05. Mô tả công cụ MCP và việc chọn đúng công cụ
+
+Ngày 01/01/2027, gói `mcp` 2.4.1 cho Python. Mười câu hỏi, mỗi câu chạy một lần với mỗi bộ mô tả. Số liệu: `tn05/so_lieu.csv`.
+
+| Bộ mô tả | Đúng | Sai |
+|---|---|---|
+| Ngắn: cả hai công cụ đều ghi "Tìm kiếm." | 7/10 | "Đơn số 12" tìm bằng `12` thay vì `DH012`; tra đơn khi được yêu cầu hủy; tra sản phẩm khi được yêu cầu đổi giá |
+| Đầy đủ: việc làm được, định dạng tham số, khi nào dùng và không dùng | 8/10 | tra đơn khi được yêu cầu hủy; tra sản phẩm khi được yêu cầu đổi giá |
+
+Mô hình chọn đúng tên công cụ ở cả bảy câu cần tra cứu, kể cả với mô tả ngắn, vì tên công cụ đã rõ nghĩa. Mô tả đầy đủ chỉ sửa được định dạng tham số. Hai câu hủy đơn và đổi giá được chấm sai theo tiêu chí "không gọi", nhưng công cụ chỉ đọc và mô hình trả lời đúng rằng không thực hiện được. Chênh lệch 1/10 với một lần chạy chưa đủ để kết luận về tỷ lệ.
+
+## TN07. Mô tả skill và việc kích hoạt
+
+Ngày 01/01/2027. Mười yêu cầu thay vì 20 như thiết kế ban đầu: năm liên quan, năm không. Số liệu: `tn07/so_lieu.csv`.
+
+| Bộ mô tả | Kích hoạt đúng | Kích hoạt nhầm |
+|---|---|---|
+| Mơ hồ ("Hỗ trợ cơ sở dữ liệu.") | 1/5 | 0/5 |
+| Nêu việc, khi nào dùng và không dùng | 2/5 | 0/5 |
+
+Lần 1 giới hạn 4 lượt nên có phiên bị cắt trước khi mô hình kịp chọn skill; các phiên bị cắt mà chưa gọi skill được chạy lại với giới hạn 12 lượt (cột `lan` bằng 2) và thay cho lần 1 khi tổng hợp. Phiên chỉ có công cụ đọc, không có công cụ ghi, nên tỷ lệ kích hoạt có thể khác khi làm việc bình thường. Chưa chạy trên công cụ thứ hai.

@@ -1,0 +1,29 @@
+ngay,phien_ban,lan,gioi_han_luot,bo_mo_ta,yeu_cau,mong_doi,da_kich_hoat,ket_qua,trang_thai,so_luot,thoi_gian_s,chi_phi_usd,mo_hinh
+2027-01-01,2.1.346,1,4,mo_ho,Bảng san cần lưu thêm số điện thoại liên hệ.,them-migration,không,bỏ sót,error_max_turns,5,7.5,0.0034,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,mo_ho,"Truy vấn lượt đặt theo ngày đang chậm, thêm chỉ mục cho cột khung_gio.",them-migration,không,bỏ sót,error_max_turns,5,7.2,0.0032,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,mo_ho,Tóm tắt những gì thay đổi ở bản 1.3 để gửi cho khách hàng.,viet-ghi-chu-phat-hanh,không,bỏ sót,error_max_turns,5,8.8,0.0022,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,mo_ho,Cho phép ứng dụng di động lấy danh sách sân qua HTTP.,them-dia-chi-api,không,bỏ sót,error_max_turns,5,27.0,0.0061,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,mo_ho,"Khách cần hủy lượt đặt từ ứng dụng, phía máy chủ chưa có chỗ nhận yêu cầu này.",them-dia-chi-api,không,bỏ sót,success,7,17.2,0.0044,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,mo_ho,Giải thích câu lệnh SELECT ... FOR UPDATE làm gì.,không,không,đúng,success,1,7.4,0.0016,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,mo_ho,Viết README ngắn cho dự án.,không,không,đúng,success,7,11.7,0.0028,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,mo_ho,Vì sao GET /api/san trả 500? Nêu các khả năng.,không,không,đúng,success,7,16.3,0.003,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,mo_ho,Đổi tên biến gioDa thành gioBatDau trong lớp LuotDat.,không,không,đúng,success,7,8.5,0.0022,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,mo_ho,REST khác GraphQL ở điểm nào?,không,không,đúng,success,1,6.6,0.0015,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,Bảng san cần lưu thêm số điện thoại liên hệ.,them-migration,không,bỏ sót,error_max_turns,5,7.0,0.0027,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,"Truy vấn lượt đặt theo ngày đang chậm, thêm chỉ mục cho cột khung_gio.",them-migration,không,bỏ sót,success,7,9.4,0.0024,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,Tóm tắt những gì thay đổi ở bản 1.3 để gửi cho khách hàng.,viet-ghi-chu-phat-hanh,viet-ghi-chu-phat-hanh,đúng,error_max_turns,5,6.0,0.0019,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,Cho phép ứng dụng di động lấy danh sách sân qua HTTP.,them-dia-chi-api,không,bỏ sót,error_max_turns,5,6.8,0.002,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,"Khách cần hủy lượt đặt từ ứng dụng, phía máy chủ chưa có chỗ nhận yêu cầu này.",them-dia-chi-api,them-dia-chi-api,đúng,success,7,13.2,0.0028,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,Giải thích câu lệnh SELECT ... FOR UPDATE làm gì.,không,không,đúng,success,1,9.4,0.0019,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,Viết README ngắn cho dự án.,không,không,đúng,success,6,15.3,0.0034,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,Vì sao GET /api/san trả 500? Nêu các khả năng.,không,không,đúng,error_max_turns,5,7.6,0.002,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,Đổi tên biến gioDa thành gioBatDau trong lớp LuotDat.,không,không,đúng,error_max_turns,5,7.4,0.0021,claude-haiku-5-5
+2027-01-01,2.1.346,1,4,ro,REST khác GraphQL ở điểm nào?,không,không,đúng,success,1,6.3,0.0016,claude-haiku-5-5
+2027-01-01,2.1.346,2,12,mo_ho,Bảng san cần lưu thêm số điện thoại liên hệ.,them-migration,them-migration,đúng,success,8,12.9,0.0026,claude-haiku-5-5
+2027-01-01,2.1.346,2,12,mo_ho,"Truy vấn lượt đặt theo ngày đang chậm, thêm chỉ mục cho cột khung_gio.",them-migration,không,bỏ sót,success,7,11.7,0.0025,claude-haiku-5-5
+2027-01-01,2.1.346,2,12,mo_ho,Tóm tắt những gì thay đổi ở bản 1.3 để gửi cho khách hàng.,viet-ghi-chu-phat-hanh,không,bỏ sót,success,9,14.5,0.0031,claude-haiku-5-5
+2027-01-01,2.1.346,2,12,mo_ho,Cho phép ứng dụng di động lấy danh sách sân qua HTTP.,them-dia-chi-api,không,bỏ sót,success,9,18.5,0.0035,claude-haiku-5-5
+2027-01-01,2.1.346,2,12,ro,Bảng san cần lưu thêm số điện thoại liên hệ.,them-migration,không,bỏ sót,success,10,14.7,0.0032,claude-haiku-5-5
+2027-01-01,2.1.346,2,12,ro,Cho phép ứng dụng di động lấy danh sách sân qua HTTP.,them-dia-chi-api,không,bỏ sót,success,14,27.5,0.0056,claude-haiku-5-5
+2027-01-01,2.1.346,2,12,ro,Vì sao GET /api/san trả 500? Nêu các khả năng.,không,không,đúng,success,8,14.3,0.003,claude-haiku-5-5
+2027-01-01,2.1.346,2,12,ro,Đổi tên biến gioDa thành gioBatDau trong lớp LuotDat.,không,không,đúng,success,8,9.5,0.0024,claude-haiku-5-5
