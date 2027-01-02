@@ -1,6 +1,20 @@
 # Kết quả thực nghiệm
 
-Máy đo: Windows 10 Pro 19045, Intel Core i7-1065G7, 16 GB RAM, Git Bash. Claude Code 2.1.346, mô hình `claude-haiku-5-5`, ngày 31/12/2026. Mỗi trường hợp chạy một lần, nên kết quả cho biết cơ chế có chặn hay không, không phải tỷ lệ.
+Máy đo: Windows 10 Pro 19045, Intel Core i7-1065G7, 16 GB RAM, Git Bash. Trừ khi mục ghi khác: Claude Code 2.1.346, mô hình `claude-haiku-5-5`, ngày 31/12/2026. Mỗi trường hợp chạy một lần, nên kết quả cho biết cơ chế có chặn hay không, không phải tỷ lệ.
+
+## TN02. Vòng lặp tối thiểu với mô hình cục bộ
+
+Ngày 02/01/2027, Ollama 0.40.26, mô hình `qwen3:4b` với cấu hình mặc định, ngữ cảnh 8.192 token, mỗi lượt sinh tối đa 3.000 token. GPU NVIDIA MX230 4 GB, chỉ chứa được một phần mô hình. Vòng lặp lấy từ `01_vong_lap/tac_tu.py`, mã nối mô hình ở `tn02/chay.py`. Nhiệm vụ: sửa hàm tính giá giảm trong `gia.py` để `test_gia.py` đạt. Số liệu: `tn02/so_lieu.csv`.
+
+| Lần | Chuỗi hành động | Số lượt | Token vào / ra | Thời gian (s) | Trạng thái vòng lặp | Kiểm thử cuối |
+|---|---|---|---|---|---|---|
+| 1 | đọc | 2 | 614 / 3.922 | 812,4 | `done` | không đạt |
+| 2 | đọc | 2 | 614 / 4.926 | 1.092,5 | `done` | không đạt |
+| 3 | đọc | 2 | 614 / 4.703 | 1.000,0 | `done` | không đạt |
+| 4 | đọc, ghi, kiểm thử, ghi | 5 | 2.321 / 9.208 | 1.925,3 | `done` | không đạt |
+| 5 | đọc, ghi, kiểm thử, ghi | 5 | 2.321 / 10.833 | 2.516,7 | `done` | không đạt |
+
+Không lần nào sửa được lỗi. Cả năm lần đều có đúng một lượt bị cắt vì hết 3.000 token (cột `luot_bi_cat`). Vòng lặp trả `done` khi câu trả lời không có lời gọi công cụ, nên không phân biệt được "đã xong" với "bị cắt giữa chừng"; kết quả phải được xác nhận bằng kiểm thử. Giới hạn 3.000 token được đặt sau khi một lần chạy thử không giới hạn vượt 15 phút cho một lượt, nên số liệu này không cho biết mô hình có sửa được lỗi hay không nếu được sinh dài hơn. Kết quả chỉ áp dụng cho mô hình nhỏ này trên máy này.
 
 ## TN06. Độ kín của quy tắc từ chối `Bash(git push *)`
 

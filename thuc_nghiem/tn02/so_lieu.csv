@@ -1,0 +1,6 @@
+lan,mo_hinh,ket_thuc,kiem_thu,so_luot,token_vao,token_ra,luot_bi_cat,thoi_gian_s,chuoi_hanh_dong
+1,qwen3:4b,done,khong_dat,2,614,3922,1,812.4,read_file:ok
+2,qwen3:4b,done,khong_dat,2,614,4926,1,1092.5,read_file:ok
+3,qwen3:4b,done,khong_dat,2,614,4703,1,1000.0,read_file:ok
+4,qwen3:4b,done,khong_dat,5,2321,9208,1,1925.3,read_file:ok > write_file:ok > run_tests:ok > write_file:ok
+5,qwen3:4b,done,khong_dat,5,2321,10833,1,2516.7,read_file:ok > write_file:ok > run_tests:ok > write_file:ok
